@@ -1,0 +1,52 @@
+{
+  "experiment_name": "Next-Signal Phase 0 Source Feasibility",
+  "track": "Track A: Banking, NBFCs and Financial Services",
+  "institutions": {
+    "ICICI_BANK": {
+      "name": "ICICI Bank Limited",
+      "ticker_nse": "ICICIBANK.NS",
+      "bse_scrip": "532174",
+      "ir_results_url": "https://www.icicibank.com/about-us/investor-relations",
+      "sample_pdf_url": "https://www.icicibank.com/content/dam/icicibank/india/managed-assets/docs/about-us/2027/performance-review-q1-2027.pdf",
+      "sample_transcript_url": "https://www.icicibank.com/content/dam/icicibank/india/managed-assets/docs/about-us/2027/transcript-for-earnings-call-held-on-july-18-2026.pdf",
+      "crisil_factsheet_url": "https://www.crisilratings.com/en/home/our-business/ratings/company-factsheet.ICIBK.html"
+    },
+    "HDFC_BANK": {
+      "name": "HDFC Bank Limited",
+      "ticker_nse": "HDFCBANK.NS",
+      "bse_scrip": "500180",
+      "ir_results_url": "https://www.hdfcbank.com/personal/resources/investor-relations",
+      "sample_pdf_url": "https://www.hdfcbank.com/personal/resources/investor-relations/financial-results",
+      "sample_transcript_url": "https://www.hdfcbank.com/personal/resources/investor-relations/earnings-call-transcripts",
+      "crisil_factsheet_url": "https://www.crisilratings.com/en/home/our-business/ratings/company-factsheet.HDFCBK.html"
+    },
+    "AXIS_BANK": {
+      "name": "Axis Bank Limited",
+      "ticker_nse": "AXISBANK.NS",
+      "bse_scrip": "532215",
+      "ir_results_url": "https://www.axisbank.com/shareholders-corner/financial-results-and-other-information",
+      "sample_pdf_url": "https://www.axisbank.com/docs/default-source/shareholders/financial-results-and-other-information/quarterly-result/2026-2027/axis-bank-announces-financial-results-for-the-quarter-ended-30th-june-2026.pdf",
+      "sample_transcript_url": "https://www.axisbank.com/docs/default-source/shareholders/financial-results-and-other-information/call-transcript/2026-2027/q1fy27-earnings-call.pdf",
+      "crisil_factsheet_url": "https://www.crisilratings.com/en/home/our-business/ratings/company-factsheet.AXIBK.html"
+    }
+  },
+  "public_exchanges": {
+    "bse_announcements_api": "https://api.bseindia.com/BseIndiaAPI/api/AnnSubCategoryGetData/w",
+    "bse_financials_web": "https://www.bseindia.com/stock-share-price/icici-bank-ltd/icicibank/532174/financials-results/",
+    "nse_quote_api": "https://www.nseindia.com/api/quote-equity?symbol=ICICIBANK"
+  },
+  "credit_rating_agencies": {
+    "crisil_search": "https://www.crisilratings.com/en/home/our-business/ratings/rating-rationales.html",
+    "icra_search": "https://www.icra.in/Rating/Rationale",
+    "care_search": "https://www.careratings.com/search-result.aspx?q=ICICI%20Bank"
+  },
+  "required_metrics": [
+    "advances",
+    "deposits",
+    "gnpa",
+    "nnpa",
+    "provisions",
+    "nim",
+    "casa"
+  ]
+}

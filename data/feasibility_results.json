@@ -1,0 +1,434 @@
+[
+  {
+    "bank_id": "ICICI_BANK",
+    "bank_name": "ICICI Bank Limited",
+    "source_category": "1_Free_Financial_Library_yfinance",
+    "url_or_identifier": "yfinance://ICICIBANK.NS",
+    "retrieval_timestamp_utc": "2026-10-16T05:25:43.220558+00:00",
+    "status": "SUCCESS",
+    "is_machine_readable": true,
+    "can_download_pdf": false,
+    "can_extract_text": false,
+    "doc_publication_date": null,
+    "reporting_period": "2026-06-30",
+    "metrics_available": {
+      "advances": {
+        "reported_value": 9393003600000.0,
+        "unit": "INR (raw scale)",
+        "nature": "reported"
+      },
+      "provisions": {
+        "reported_value": 50973900000.0,
+        "unit": "INR (raw scale)",
+        "nature": "reported"
+      },
+      "nim": {
+        "reported_value": null,
+        "calculated_value": 0.0389,
+        "unit": "Ratio (annualized approximation)",
+        "nature": "calculated_synthetic_only"
+      }
+    },
+    "metrics_missing": [
+      "deposits",
+      "gnpa",
+      "nnpa",
+      "casa"
+    ],
+    "reported_vs_calculated": {},
+    "errors_and_restrictions": "Yahoo Finance uses generic non-financial corporate schemas. Specialized banking ratios (GNPA, NNPA, NIM, CASA %, PCR, Tier-1 CAR) are omitted by provider."
+  },
+  {
+    "bank_id": "ICICI_BANK",
+    "bank_name": "ICICI Bank Limited",
+    "source_category": "2_Official_Bank_IR_and_PDFs",
+    "url_or_identifier": "https://www.icicibank.com/content/dam/icicibank/india/managed-assets/docs/about-us/2027/performance-review-q1-2027.pdf",
+    "retrieval_timestamp_utc": "2026-10-16T05:25:47.025273+00:00",
+    "status": "SUCCESS",
+    "is_machine_readable": true,
+    "can_download_pdf": true,
+    "can_extract_text": true,
+    "doc_publication_date": "July 18, 2026",
+    "reporting_period": "June 30, 2026",
+    "metrics_available": {
+      "advances": {
+        "matched_keyword": "total advances",
+        "nature": "reported",
+        "unit": "INR Crore / Percentage as reported in quarterly release"
+      },
+      "deposits": {
+        "matched_keyword": "deposits grew",
+        "nature": "reported",
+        "unit": "INR Crore / Percentage as reported in quarterly release"
+      },
+      "gnpa": {
+        "matched_keyword": "gross npa",
+        "nature": "reported",
+        "unit": "INR Crore / Percentage as reported in quarterly release"
+      },
+      "nnpa": {
+        "matched_keyword": "net npa",
+        "nature": "reported",
+        "unit": "INR Crore / Percentage as reported in quarterly release"
+      },
+      "provisions": {
+        "matched_keyword": "provision for",
+        "nature": "reported",
+        "unit": "INR Crore / Percentage as reported in quarterly release"
+      },
+      "nim": {
+        "matched_keyword": "net interest margin",
+        "nature": "reported",
+        "unit": "INR Crore / Percentage as reported in quarterly release"
+      },
+      "casa": {
+        "matched_keyword": "current and savings",
+        "nature": "reported",
+        "unit": "INR Crore / Percentage as reported in quarterly release"
+      }
+    },
+    "metrics_missing": [],
+    "reported_vs_calculated": {},
+    "errors_and_restrictions": null
+  },
+  {
+    "bank_id": "ICICI_BANK",
+    "bank_name": "ICICI Bank Limited",
+    "source_category": "3_Public_Exchange_Filings_NSE_BSE",
+    "url_or_identifier": "https://api.bseindia.com/BseIndiaAPI/api/AnnSubCategoryGetData/w?pageno=1&strCat=-1&strPrevDate=&strScrip=532174&strSearch=P&strToDate=&strType=C&subcategory=",
+    "retrieval_timestamp_utc": "2026-10-16T05:25:49.822804+00:00",
+    "status": "ACCESS_RESTRICTED_WAF_403",
+    "is_machine_readable": false,
+    "can_download_pdf": false,
+    "can_extract_text": false,
+    "doc_publication_date": null,
+    "reporting_period": null,
+    "metrics_available": {},
+    "metrics_missing": [
+      "advances",
+      "deposits",
+      "gnpa",
+      "nnpa",
+      "provisions",
+      "nim",
+      "casa"
+    ],
+    "errors_and_restrictions": "BSE Announcements API: HTTP 403: Forbidden; NSE Quote API: HTTP 403: Forbidden (Enforces Akamai WAF / session cookie block)"
+  },
+  {
+    "bank_id": "ICICI_BANK",
+    "bank_name": "ICICI Bank Limited",
+    "source_category": "4_Credit_Rating_Reports_CRISIL",
+    "url_or_identifier": "https://www.crisilratings.com/en/home/our-business/ratings/company-factsheet.ICIBK.html",
+    "retrieval_timestamp_utc": "2026-10-16T05:25:51.201704+00:00",
+    "status": "SUCCESS",
+    "is_machine_readable": true,
+    "can_download_pdf": false,
+    "can_extract_text": true,
+    "doc_publication_date": null,
+    "reporting_period": null,
+    "metrics_available": {
+      "nim": {
+        "nature": "reported_credit_assessment",
+        "unit": "Percentage / INR Crore"
+      }
+    },
+    "metrics_missing": [
+      "advances",
+      "deposits",
+      "gnpa",
+      "nnpa",
+      "provisions",
+      "casa"
+    ],
+    "errors_and_restrictions": "CRISIL factsheet web pages are accessible without anti-bot blockage. Deep rationale PDFs require parameterized search or direct document links."
+  },
+  {
+    "bank_id": "ICICI_BANK",
+    "bank_name": "ICICI Bank Limited",
+    "source_category": "5_Earnings_Call_Transcripts",
+    "url_or_identifier": "https://www.icicibank.com/content/dam/icicibank/india/managed-assets/docs/about-us/2027/transcript-for-earnings-call-held-on-july-18-2026.pdf",
+    "retrieval_timestamp_utc": "2026-10-16T05:25:53.245340+00:00",
+    "status": "SUCCESS",
+    "is_machine_readable": true,
+    "can_download_pdf": true,
+    "can_extract_text": true,
+    "doc_publication_date": "June 30, 2026",
+    "reporting_period": "June 30, 2026",
+    "metrics_available": {
+      "advances": {
+        "nature": "management_commentary_and_guidance",
+        "unit": "Discussion / bps / percentage"
+      },
+      "deposits": {
+        "nature": "management_commentary_and_guidance",
+        "unit": "Discussion / bps / percentage"
+      },
+      "gnpa": {
+        "nature": "management_commentary_and_guidance",
+        "unit": "Discussion / bps / percentage"
+      },
+      "provisions": {
+        "nature": "management_commentary_and_guidance",
+        "unit": "Discussion / bps / percentage"
+      },
+      "nim": {
+        "nature": "management_commentary_and_guidance",
+        "unit": "Discussion / bps / percentage"
+      }
+    },
+    "metrics_missing": [
+      "nnpa",
+      "casa"
+    ],
+    "errors_and_restrictions": null
+  },
+  {
+    "bank_id": "HDFC_BANK",
+    "bank_name": "HDFC Bank Limited",
+    "source_category": "1_Free_Financial_Library_yfinance",
+    "url_or_identifier": "yfinance://HDFCBANK.NS",
+    "retrieval_timestamp_utc": "2026-10-16T05:25:56.204213+00:00",
+    "status": "SUCCESS",
+    "is_machine_readable": true,
+    "can_download_pdf": false,
+    "can_extract_text": false,
+    "doc_publication_date": null,
+    "reporting_period": "2026-03-31",
+    "metrics_available": {
+      "advances": {
+        "reported_value": 8429935700000.0,
+        "unit": "INR (raw scale)",
+        "nature": "reported"
+      },
+      "provisions": {
+        "reported_value": 37594000000.0,
+        "unit": "INR (raw scale)",
+        "nature": "reported"
+      },
+      "nim": {
+        "reported_value": null,
+        "calculated_value": 0.0302,
+        "unit": "Ratio (annualized approximation)",
+        "nature": "calculated_synthetic_only"
+      }
+    },
+    "metrics_missing": [
+      "deposits",
+      "gnpa",
+      "nnpa",
+      "casa"
+    ],
+    "reported_vs_calculated": {},
+    "errors_and_restrictions": "Yahoo Finance uses generic non-financial corporate schemas. Specialized banking ratios (GNPA, NNPA, NIM, CASA %, PCR, Tier-1 CAR) are omitted by provider."
+  },
+  {
+    "bank_id": "HDFC_BANK",
+    "bank_name": "HDFC Bank Limited",
+    "source_category": "2_Official_Bank_IR_and_PDFs",
+    "url_or_identifier": "https://www.hdfcbank.com/personal/resources/investor-relations/financial-results",
+    "retrieval_timestamp_utc": "2026-10-16T05:25:58.695313+00:00",
+    "status": "HTTP_403",
+    "is_machine_readable": false,
+    "can_download_pdf": false,
+    "can_extract_text": false,
+    "doc_publication_date": null,
+    "reporting_period": null,
+    "metrics_available": {},
+    "metrics_missing": [],
+    "reported_vs_calculated": {},
+    "errors_and_restrictions": "Failed downloading PDF: HTTP 403: Forbidden"
+  },
+  {
+    "bank_id": "HDFC_BANK",
+    "bank_name": "HDFC Bank Limited",
+    "source_category": "3_Public_Exchange_Filings_NSE_BSE",
+    "url_or_identifier": "https://api.bseindia.com/BseIndiaAPI/api/AnnSubCategoryGetData/w?pageno=1&strCat=-1&strPrevDate=&strScrip=500180&strSearch=P&strToDate=&strType=C&subcategory=",
+    "retrieval_timestamp_utc": "2026-10-16T05:26:00.211512+00:00",
+    "status": "ACCESS_RESTRICTED_WAF_403",
+    "is_machine_readable": false,
+    "can_download_pdf": false,
+    "can_extract_text": false,
+    "doc_publication_date": null,
+    "reporting_period": null,
+    "metrics_available": {},
+    "metrics_missing": [
+      "advances",
+      "deposits",
+      "gnpa",
+      "nnpa",
+      "provisions",
+      "nim",
+      "casa"
+    ],
+    "errors_and_restrictions": "BSE Announcements API: HTTP 403: Forbidden; NSE Quote API: HTTP 403: Forbidden (Enforces Akamai WAF / session cookie block)"
+  },
+  {
+    "bank_id": "HDFC_BANK",
+    "bank_name": "HDFC Bank Limited",
+    "source_category": "4_Credit_Rating_Reports_CRISIL",
+    "url_or_identifier": "https://www.crisilratings.com/en/home/our-business/ratings/company-factsheet.HDFCBK.html",
+    "retrieval_timestamp_utc": "2026-10-16T05:26:01.450455+00:00",
+    "status": "SUCCESS",
+    "is_machine_readable": true,
+    "can_download_pdf": false,
+    "can_extract_text": true,
+    "doc_publication_date": null,
+    "reporting_period": null,
+    "metrics_available": {
+      "nim": {
+        "nature": "reported_credit_assessment",
+        "unit": "Percentage / INR Crore"
+      }
+    },
+    "metrics_missing": [
+      "advances",
+      "deposits",
+      "gnpa",
+      "nnpa",
+      "provisions",
+      "casa"
+    ],
+    "errors_and_restrictions": "CRISIL factsheet web pages are accessible without anti-bot blockage. Deep rationale PDFs require parameterized search or direct document links."
+  },
+  {
+    "bank_id": "HDFC_BANK",
+    "bank_name": "HDFC Bank Limited",
+    "source_category": "5_Earnings_Call_Transcripts",
+    "url_or_identifier": "https://www.hdfcbank.com/personal/resources/investor-relations/earnings-call-transcripts",
+    "retrieval_timestamp_utc": "2026-10-16T05:26:04.543539+00:00",
+    "status": "NETWORK_FAILURE",
+    "is_machine_readable": false,
+    "can_download_pdf": false,
+    "can_extract_text": false,
+    "doc_publication_date": null,
+    "reporting_period": null,
+    "metrics_available": {},
+    "metrics_missing": [],
+    "errors_and_restrictions": "Failed to download transcript: The read operation timed out"
+  },
+  {
+    "bank_id": "AXIS_BANK",
+    "bank_name": "Axis Bank Limited",
+    "source_category": "1_Free_Financial_Library_yfinance",
+    "url_or_identifier": "yfinance://AXISBANK.NS",
+    "retrieval_timestamp_utc": "2026-10-16T05:26:17.674826+00:00",
+    "status": "SUCCESS",
+    "is_machine_readable": true,
+    "can_download_pdf": false,
+    "can_extract_text": false,
+    "doc_publication_date": null,
+    "reporting_period": "2026-06-30",
+    "metrics_available": {
+      "advances": {
+        "reported_value": 4387965400000.0,
+        "unit": "INR (raw scale)",
+        "nature": "reported"
+      },
+      "provisions": {
+        "reported_value": 25047700000.0,
+        "unit": "INR (raw scale)",
+        "nature": "reported"
+      },
+      "nim": {
+        "reported_value": null,
+        "calculated_value": 0.0309,
+        "unit": "Ratio (annualized approximation)",
+        "nature": "calculated_synthetic_only"
+      }
+    },
+    "metrics_missing": [
+      "deposits",
+      "gnpa",
+      "nnpa",
+      "casa"
+    ],
+    "reported_vs_calculated": {},
+    "errors_and_restrictions": "Yahoo Finance uses generic non-financial corporate schemas. Specialized banking ratios (GNPA, NNPA, NIM, CASA %, PCR, Tier-1 CAR) are omitted by provider."
+  },
+  {
+    "bank_id": "AXIS_BANK",
+    "bank_name": "Axis Bank Limited",
+    "source_category": "2_Official_Bank_IR_and_PDFs",
+    "url_or_identifier": "https://www.axisbank.com/docs/default-source/shareholders/financial-results-and-other-information/quarterly-result/2026-2027/axis-bank-announces-financial-results-for-the-quarter-ended-30th-june-2026.pdf",
+    "retrieval_timestamp_utc": "2026-10-16T05:26:20.037077+00:00",
+    "status": "HTTP_200",
+    "is_machine_readable": false,
+    "can_download_pdf": false,
+    "can_extract_text": false,
+    "doc_publication_date": null,
+    "reporting_period": null,
+    "metrics_available": {},
+    "metrics_missing": [],
+    "reported_vs_calculated": {},
+    "errors_and_restrictions": "URL did not return valid PDF bytes. Content-Type: text/html; charset=utf-8, Header preview: b' <!DOCTYPE html> <html lang=\"en\" class=\"accessibil'"
+  },
+  {
+    "bank_id": "AXIS_BANK",
+    "bank_name": "Axis Bank Limited",
+    "source_category": "3_Public_Exchange_Filings_NSE_BSE",
+    "url_or_identifier": "https://api.bseindia.com/BseIndiaAPI/api/AnnSubCategoryGetData/w?pageno=1&strCat=-1&strPrevDate=&strScrip=532215&strSearch=P&strToDate=&strType=C&subcategory=",
+    "retrieval_timestamp_utc": "2026-10-16T05:26:22.419686+00:00",
+    "status": "ACCESS_RESTRICTED_WAF_403",
+    "is_machine_readable": false,
+    "can_download_pdf": false,
+    "can_extract_text": false,
+    "doc_publication_date": null,
+    "reporting_period": null,
+    "metrics_available": {},
+    "metrics_missing": [
+      "advances",
+      "deposits",
+      "gnpa",
+      "nnpa",
+      "provisions",
+      "nim",
+      "casa"
+    ],
+    "errors_and_restrictions": "BSE Announcements API: HTTP 403: Forbidden; NSE Quote API: HTTP 403: Forbidden (Enforces Akamai WAF / session cookie block)"
+  },
+  {
+    "bank_id": "AXIS_BANK",
+    "bank_name": "Axis Bank Limited",
+    "source_category": "4_Credit_Rating_Reports_CRISIL",
+    "url_or_identifier": "https://www.crisilratings.com/en/home/our-business/ratings/company-factsheet.AXIBK.html",
+    "retrieval_timestamp_utc": "2026-10-16T05:26:23.762179+00:00",
+    "status": "SUCCESS",
+    "is_machine_readable": true,
+    "can_download_pdf": false,
+    "can_extract_text": true,
+    "doc_publication_date": null,
+    "reporting_period": null,
+    "metrics_available": {
+      "nim": {
+        "nature": "reported_credit_assessment",
+        "unit": "Percentage / INR Crore"
+      }
+    },
+    "metrics_missing": [
+      "advances",
+      "deposits",
+      "gnpa",
+      "nnpa",
+      "provisions",
+      "casa"
+    ],
+    "errors_and_restrictions": "CRISIL factsheet web pages are accessible without anti-bot blockage. Deep rationale PDFs require parameterized search or direct document links."
+  },
+  {
+    "bank_id": "AXIS_BANK",
+    "bank_name": "Axis Bank Limited",
+    "source_category": "5_Earnings_Call_Transcripts",
+    "url_or_identifier": "https://www.axisbank.com/docs/default-source/shareholders/financial-results-and-other-information/call-transcript/2026-2027/q1fy27-earnings-call.pdf",
+    "retrieval_timestamp_utc": "2026-10-16T05:26:25.516182+00:00",
+    "status": "HTTP_200",
+    "is_machine_readable": false,
+    "can_download_pdf": false,
+    "can_extract_text": false,
+    "doc_publication_date": null,
+    "reporting_period": null,
+    "metrics_available": {},
+    "metrics_missing": [],
+    "errors_and_restrictions": "Transcript link returned non-PDF content (likely server redirect to sitemap or HTML landing). Content preview: b' <!DOCTYPE html> <html lang=\"en\" class=\"accessibil'"
+  }
+]

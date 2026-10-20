@@ -1,0 +1,81 @@
+# Next-Signal .gitignore
+
+# Python Bytecode and Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# Environment and Secret Files
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.cert
+*.pfx
+secrets.json
+credentials.json
+
+# Cache and Ephemeral Data
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.cover
+*.pyo
+
+# Data Ingestion & Evidence Ledger Ephemerals
+data/cache/
+data/raw/
+data/interim/
+data/evidence_ledger/*.db-journal
+data/evidence_ledger/*.db-wal
+*.sqlite
+*.sqlite3
+*.db
+exports/
+reports/generated/
+
+# Streamlit Runtime and Logs
+.streamlit/secrets.toml
+logs/
+*.log
+
+# IDE and Operating System
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+ehthumbs.db
