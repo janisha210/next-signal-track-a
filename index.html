@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Next-Signal Research Dossier | Financial Anomaly Engine</title>
+  <!-- Chart.js via cdnjs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: #111827;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.12);
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --success: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    /* Prototype Disclaimer Banner */
+    .banner {
+      background: linear-gradient(90deg, #92400e, #d97706);
+      color: #ffffff;
+      padding: 16px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    .banner-icon {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    /* Header & Interactive Selector */
+    header {
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    header .title-area {
+      flex: 1;
+      min-width: 300px;
+    }
+    header h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+    }
+    header .subtitle {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+    .selector-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .selector-box label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .selector-box select {
+      background: #1f2937;
+      color: #ffffff;
+      border: 1px solid #374151;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+    .selector-box select:focus {
+      border-color: var(--accent);
+    }
+    /* Category Tags */
+    .cat-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .cat-fact { background: #065f46; color: #a7f3d0; border: 1px solid #059669; }
+    .cat-calc { background: #1e3a8a; color: #bfdbfe; border: 1px solid #2563eb; }
+    .cat-hypo { background: #78350f; color: #fde68a; border: 1px solid #d97706; }
+    .cat-planned { background: #374151; color: #9ca3af; border: 1px dashed #6b7280; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+    .card h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .signal-alert {
+      padding: 18px 20px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      border-left: 5px solid var(--accent);
+      background: var(--accent-soft);
+      transition: all 0.3s ease;
+    }
+    .signal-alert-active {
+      border-left-color: var(--warning);
+      background: rgba(245, 158, 11, 0.08);
+    }
+    .signal-alert-insufficient {
+      border-left-color: var(--text-muted);
+      background: rgba(156, 163, 175, 0.08);
+    }
+    .signal-alert h3 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+    .signal-alert p {
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+    .warning-box {
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .warning-box h4 {
+      color: #f87171;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .warning-box ul {
+      margin-left: 20px;
+      font-size: 0.85rem;
+      color: #fca5a5;
+    }
+    .warning-box li {
+      margin-bottom: 4px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .badge-target { background: #2563eb; color: #ffffff; }
+    .badge-peer { background: #374151; color: #d1d5db; }
+    .badge-warning { background: #b45309; color: #fef3c7; }
+    .badge-neutral { background: #1f2937; color: #9ca3af; }
+    .status-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+    .tag-verified { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .tag-unverified { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .tag-landing { background: rgba(156, 163, 175, 0.15); color: #9ca3af; border: 1px solid rgba(156, 163, 175, 0.3); }
+    .strength-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid;
+    }
+    .missing-text {
+      color: #9ca3af;
+      font-style: italic;
+    }
+    .rule-box {
+      background: rgba(245, 158, 11, 0.05);
+      border: 1px dashed var(--warning);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 10px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.88rem;
+      color: #fde68a;
+      line-height: 1.5;
+    }
+    .chart-box {
+      position: relative;
+      height: 260px;
+      width: 100%;
+    }
+    .chart-box-empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 260px;
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 10px;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: rgba(31, 41, 55, 0.6);
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.5px;
+    }
+    tr:hover td {
+      background: rgba(31, 41, 55, 0.25);
+    }
+    .text-right {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .evidence-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .evidence-link:hover {
+      text-decoration: underline;
+    }
+    ul.bullet-list {
+      margin-left: 20px;
+      margin-top: 8px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    ul.bullet-list li {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Mandatory Prototype Banner -->
+    <div class="banner">
+      <span class="banner-icon">⚠️</span>
+      <div>
+        <strong>Prototype — manually sourced data; autonomous retrieval, LLM red-team analysis and Say-Show extraction are not yet implemented.</strong>
+      </div>
+    </div>
+
+    <!-- Header Section with Interactive Target Bank Selector -->
+    <header>
+      <div class="title-area">
+        <h1>Next-Signal Research Dossier: <span id="headerTargetBank">ICICI Bank</span></h1>
+        <div class="subtitle">
+          Track A: Banking, NBFCs &amp; Financial Services &bull;
+          Generated at: <strong>2026-10-20 12:27:32 UTC</strong> &bull;
+          Dataset: <code>data/sample.csv</code> (4 records across 1 quarter(s))
+        </div>
+      </div>
+      <div class="selector-box">
+        <label for="targetBankSelector">Select Benchmark Target Bank:</label>
+        <select id="targetBankSelector" onchange="switchTargetBank(this.value)">
+          <option value="Axis Bank">Axis Bank</option><option value="HDFC Bank">HDFC Bank</option><option value="ICICI Bank" selected>ICICI Bank</option><option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Candidate Discovery Statement Card -->
+    <div id="signalCard" class="signal-alert">
+      <h3><span class="cat-tag cat-hypo">HYPOTHESIS</span> <span id="signalTitle">Evaluating...</span></h3>
+      <p id="signalSummary">Loading candidate statement...</p>
+    </div>
+
+    <!-- Methodological Distinction Bar -->
+    <div class="card" style="padding: 14px 20px; margin-bottom: 20px; background: rgba(31, 41, 55, 0.4);">
+      <div style="display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.82rem; color: var(--text-muted);">
+        <div><span class="cat-tag cat-fact">OBSERVED FACT</span> Official bank disclosures and audited numbers.</div>
+        <div><span class="cat-tag cat-calc">CALCULATED RESULT</span> Deterministic peer medians and percentage-point (pp) gaps.</div>
+        <div><span class="cat-tag cat-hypo">HYPOTHESIS</span> Screened divergence candidates requiring qualitative disconfirmation.</div>
+        <div><span class="cat-tag cat-planned">PLANNED</span> Autonomous AI research &amp; live scraping pipelines.</div>
+      </div>
+    </div>
+
+    <!-- Peer Comparison Methodology Card -->
+    <div class="card">
+      <h2><span class="cat-tag cat-calc">CALCULATED RESULT</span> Peer-Comparison Methodology</h2>
+      <p style="color: var(--text); font-size: 0.92rem; margin-bottom: 8px;">
+        In each reporting quarter, the target institution is dynamically benchmarked against all other peer banks in the dataset:
+      </p>
+      <ul class="bullet-list">
+        <li><strong>Strict Target Exclusion:</strong> The target bank is strictly excluded from its own peer median calculation to prevent self-referential bias.</li>
+        <li><strong>Peer Quorum Enforcement:</strong> At least <strong>2 valid peer institutions</strong> are strictly required to establish a peer median. If fewer than 2 peers report a metric, the engine outputs <em>"Insufficient data"</em> instead of a fabricated median.</li>
+        <li><strong>Percentage-Point (pp) Notation:</strong> Relative gaps are computed as <code>Target Value − Peer Median</code> in percentage points (pp).</li>
+        <li><strong>Discrepancy Sensitivity:</strong> Headline loan growth (e.g., ICICI's 30.0% total advances vs. 22.8% domestic advances) is explicitly noted to prevent definition mismatch.</li>
+      </ul>
+    </div>
+
+    <!-- Comparative KPI Charts -->
+    <div class="grid-2">
+      <!-- Chart 1: Loan Growth -->
+      <div class="card">
+        <h2>
+          <span><span class="cat-tag cat-calc">CALCULATED</span> Loan Growth (YoY %) vs. Peer Median</span>
+          <span style="font-size: 0.8rem; color: var(--text-muted);" id="chart1TargetLabel">ICICI Bank</span>
+        </h2>
+        <div class="chart-box">
+          <canvas id="loanGrowthChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart 2: Gross NPA -->
+      <div class="card">
+        <h2>
+          <span><span class="cat-tag cat-calc">CALCULATED</span> Gross NPA (%) vs. Peer Median</span>
+          <span style="font-size: 0.8rem; color: var(--text-muted);" id="chart2TargetLabel">ICICI Bank</span>
+        </h2>
+        <div class="chart-box">
+          <canvas id="gnpaChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chart 3: Credit Cost & Divergence -->
+    <div class="grid-2">
+      <div class="card">
+        <h2>
+          <span><span class="cat-tag cat-calc">CALCULATED</span> Credit Cost (%) vs. Peer Median</span>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">Annualised Provisioning Rate</span>
+        </h2>
+        <div class="chart-box" id="creditCostContainer">
+          <canvas id="creditCostChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span><span class="cat-tag cat-hypo">HYPOTHESIS</span> Growth-Risk Divergence Series</span>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">(Loan Gap − Credit Cost Gap in pp)</span>
+        </h2>
+        <div class="chart-box" id="divergenceContainer">
+          <canvas id="divergenceChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quarterly Gap Summary Table -->
+    <div class="card">
+      <h2><span class="cat-tag cat-calc">CALCULATED RESULT</span> Quarterly Peer-Relative Performance Summary</h2>
+      <div style="overflow-x: auto;">
+        <table id="summaryTable">
+          <thead>
+            <tr>
+              <th>Quarter</th>
+              <th class="text-right">Target Loan Growth</th>
+              <th class="text-right">Peer Med (Peers N)</th>
+              <th class="text-right">Loan Growth Gap</th>
+              <th class="text-right">Gross NPA Gap</th>
+              <th class="text-right">Credit Cost Gap</th>
+              <th class="text-right">Divergence</th>
+              <th>Signal Status</th>
+            </tr>
+          </thead>
+          <tbody id="summaryTableBody">
+            <!-- Dynamically populated by JS switchTargetBank() -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Change Point Detection Status Card -->
+    <div class="card">
+      <h2><span class="cat-tag cat-calc">CALCULATED RESULT</span> Change-Point Detection Status (CUSUM)</h2>
+      <p style="color: var(--text); font-size: 0.92rem; margin-bottom: 6px;">
+        <strong>Statistical Status:</strong> <code id="cpStatus">Evaluating...</code>
+      </p>
+      <p style="color: var(--text-muted); font-size: 0.88rem;" id="cpExplanation">
+        Loading change point evaluation...
+      </p>
+    </div>
+
+    <!-- Counterargument & Falsification Conditions -->
+    <div class="grid-2">
+      <div class="card">
+        <h2><span class="cat-tag cat-hypo">ALTERNATIVE EXPLANATION</span> Peer Sectoral Counterargument</h2>
+        <p style="color: var(--text); font-size: 0.92rem; margin-bottom: 10px;" id="counterargumentText">
+          Loading counterargument...
+        </p>
+        <p style="color: var(--text-muted); font-size: 0.82rem;">
+          <em>Note: Rule-based heuristic comparison. Point-in-time gaps cannot differentiate between underwriting discipline, risk appetite shifts, or delayed asset reclassification.</em>
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span><span class="cat-tag cat-calc">CALCULATED</span> Evidence Strength Rating</span>
+          <span class="strength-badge" id="evidenceStrengthBadge">
+            Evaluating...
+          </span>
+        </h2>
+        <ul class="bullet-list" id="evidenceStrengthReasons">
+          <!-- Populated by JS -->
+        </ul>
+        <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 10px; font-style: italic;" id="evidenceDisclaimer">
+          <!-- Populated by JS -->
+        </p>
+      </div>
+    </div>
+
+    <!-- Falsification Condition Box -->
+    <div class="card">
+      <h2><span class="cat-tag cat-hypo">FALSIFICATION</span> Measurable Popperian Disconfirmation Criteria</h2>
+      <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 8px;">
+        To prevent confirmation bias, Next-Signal declares explicit falsification conditions for the screening hypothesis:
+      </p>
+      <div class="rule-box" id="falsificationText">
+        Loading falsification conditions...
+      </div>
+    </div>
+
+    <!-- Dataset Coverage and Missing Data Audit Card -->
+    <div class="card">
+      <h2><span class="cat-tag cat-fact">OBSERVED FACT</span> Dataset Coverage &amp; Missing-Data Warnings</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 14px;">
+        To prevent silent estimation, missing cells are audited explicitly. Empty values remain unpopulated (NaN) rather than imputed with zero.
+      </p>
+
+      <div class="warning-box">
+        <h4>Data Quality Alerts (13 Notice(s))</h4>
+        <ul><li>Credit Cost is missing for 3 of 4 bank records.</li><li>Loan Growth is missing for 1 of 4 bank records.</li><li>Gross NPA is missing for 1 of 4 bank records.</li><li>Institution &#x27;ICICI Bank&#x27; has incomplete data for: credit_cost_pct.</li><li>Institution &#x27;HDFC Bank&#x27; has incomplete data for: credit_cost_pct.</li><li>Institution &#x27;Kotak Mahindra Bank&#x27; has incomplete data for: credit_cost_pct, gnpa_pct, loan_growth_yoy_pct.</li><li>Source URL for ICICI Bank (Q2 FY27 (quarter ended 2026-09-30)) points to a general landing page rather than a direct filing PDF.</li><li>Citation for ICICI Bank (Q2 FY27 (quarter ended 2026-09-30)) is unverified: &#x27;Investor Presentation on Performance Review-Q2-2027 (official listing; direct PDF/page number still to verify)&#x27;.</li><li>Source URL for HDFC Bank (Q2 FY27 (quarter ended 2026-09-30)) points to a general landing page rather than a direct filing PDF.</li><li>Citation for HDFC Bank (Q2 FY27 (quarter ended 2026-09-30)) is unverified: &#x27;Official quarterly financial results page; loan growth and GNPA corroborated by current reporting, direct presentation/page number still to verify&#x27;.</li><li>Source URL for Axis Bank (Q2 FY27 (quarter ended 2026-09-30)) points to a general landing page rather than a direct filing PDF.</li><li>Source URL for Kotak Mahindra Bank (Q2 FY27 (quarter ended 2026-09-30)) points to a general landing page rather than a direct filing PDF.</li><li>Citation for Kotak Mahindra Bank (Q2 FY27 (quarter ended 2026-09-30)) is unverified: &#x27;Official quarterly results page; Q2 FY27 metrics not yet verified&#x27;.</li></ul>
+      </div>
+
+      <div class="grid-2" style="margin-top: 14px; margin-bottom: 0;">
+        <div>
+          <h4 style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">Institutions Analyzed (4)</h4>
+          <ul class="bullet-list" style="margin-top: 6px;">
+            <li style='margin-bottom: 4px;'><strong>ICICI Bank</strong>: missing Credit Cost (%)</li><li style='margin-bottom: 4px;'><strong>HDFC Bank</strong>: missing Credit Cost (%)</li><li style='margin-bottom: 4px;'><strong>Kotak Mahindra Bank</strong>: missing Credit Cost (%), Gross NPA (%), Loan Growth (YoY %)</li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">Reporting Periods (1)</h4>
+          <ul class="bullet-list" style="margin-top: 6px;">
+            <li>Q2 FY27 (quarter ended 2026-09-30)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full Evidence Table (Traceable Provenance Ledger) -->
+    <div class="card">
+      <h2><span class="cat-tag cat-fact">OBSERVED FACT</span> Full Audit Evidence Ledger</h2>
+      <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 12px;">
+        Every financial figure is linked to its public primary source document. Sources are explicitly classified by document type and verification status.
+      </p>
+      <div style="overflow-x: auto;">
+        <table id="evidenceTable">
+          <thead>
+            <tr>
+              <th>Institution</th>
+              <th>Quarter</th>
+              <th class="text-right">Loan Growth YoY</th>
+              <th class="text-right">Gross NPA</th>
+              <th class="text-right">Credit Cost</th>
+              <th>Filing Page / Note</th>
+              <th>Source Classification</th>
+              <th>Public Provenance Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-bank="ICICI Bank"><td><span class="badge badge-target" id="row-badge-ICICI-Bank">TARGET</span> <strong>ICICI Bank</strong></td><td>Q2 FY27 (quarter ended 2026-09-30)</td><td class='text-right'>30.00%</td><td class='text-right'>1.20%</td><td class='text-right'><span class="missing-text">data missing</span></td><td>Investor Presentation on Performance Review-Q2-2027 (official listing; direct PDF/page number still to verify)</td><td><span class="status-tag tag-unverified">Page Unverified</span></td><td><a href="https://www.icici.bank.in/about-us/investor/2027" target="_blank" rel="noopener noreferrer" class="evidence-link">Open Source ↗</a></td></tr>
+<tr data-bank="HDFC Bank"><td><span class="badge badge-target" id="row-badge-HDFC-Bank">PEER</span> <strong>HDFC Bank</strong></td><td>Q2 FY27 (quarter ended 2026-09-30)</td><td class='text-right'>16.40%</td><td class='text-right'>1.11%</td><td class='text-right'><span class="missing-text">data missing</span></td><td>Official quarterly financial results page; loan growth and GNPA corroborated by current reporting, direct presentation/page number still to verify</td><td><span class="status-tag tag-unverified">Page Unverified</span></td><td><a href="https://www.hdfc.bank.in/about-us/investor-relations/financial-results" target="_blank" rel="noopener noreferrer" class="evidence-link">Open Source ↗</a></td></tr>
+<tr data-bank="Axis Bank"><td><span class="badge badge-target" id="row-badge-Axis-Bank">PEER</span> <strong>Axis Bank</strong></td><td>Q2 FY27 (quarter ended 2026-09-30)</td><td class='text-right'>23.00%</td><td class='text-right'>1.16%</td><td class='text-right'>0.45%</td><td>Q2 FY27 official results page; net credit cost annualised</td><td><span class="status-tag tag-landing">General Landing Page</span></td><td><a href="https://www.axis.bank.in/quarterly-results/2026-2027/q2/index.html" target="_blank" rel="noopener noreferrer" class="evidence-link">Open Source ↗</a></td></tr>
+<tr data-bank="Kotak Mahindra Bank"><td><span class="badge badge-target" id="row-badge-Kotak-Mahindra-Bank">PEER</span> <strong>Kotak Mahindra Bank</strong></td><td>Q2 FY27 (quarter ended 2026-09-30)</td><td class='text-right'><span class="missing-text">data missing</span></td><td class='text-right'><span class="missing-text">data missing</span></td><td class='text-right'><span class="missing-text">data missing</span></td><td>Official quarterly results page; Q2 FY27 metrics not yet verified</td><td><span class="status-tag tag-unverified">Page Unverified</span></td><td><a href="https://www.kotak.bank.in/en/investor-relations/financial-results/quarterly-results.html" target="_blank" rel="noopener noreferrer" class="evidence-link">Open Source ↗</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Limitations Section -->
+    <div class="card" style="border-left: 4px solid var(--text-muted);">
+      <h2>Research Disclaimers &amp; Methodological Limitations</h2>
+      <ul class="bullet-list" style="margin-top: 6px;">
+        <li><strong>No Causal Claim:</strong> Statistical correlation or relative gap divergence does not prove intentional under-provisioning, financial mismanagement, or institutional insolvency.</li>
+        <li><strong>No Autonomous Research Claim:</strong> Counterarguments, falsification rules, and signals in this report were generated by deterministic rule-based algorithms. Autonomous LLM red-teaming and automated web retrieval are scheduled for future architectural releases.</li>
+        <li><strong>No Investment Recommendation:</strong> This prototype is an analytical demonstration engine for competitive benchmarking. It does not constitute investment, credit rating, legal, or financial advice.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Client-side Bank Switching & Chart.js Controller -->
+  <script>
+    const ALL_BANKS_DATA = {"Axis Bank": {"comparison": {"target_bank": "Axis Bank", "quarters": ["Q2 FY27 (quarter ended 2026-09-30)"], "quarterly_comparisons": [{"quarter": "Q2 FY27 (quarter ended 2026-09-30)", "target_bank": "Axis Bank", "target_source_url": "https://www.axis.bank.in/quarterly-results/2026-2027/q2/index.html", "target_source_page": "Q2 FY27 official results page; net credit cost annualised", "total_peers_in_quarter": 3, "kpis": {"loan_growth_yoy_pct": {"target_value": 23.0, "peer_median": 23.2, "gap": -0.2, "gap_unit": "pp", "valid_peer_count": 2, "peer_names_used": ["ICICI Bank", "HDFC Bank"], "status": "VALID", "reason": null}, "gnpa_pct": {"target_value": 1.16, "peer_median": 1.155, "gap": 0.005, "gap_unit": "pp", "valid_peer_count": 2, "peer_names_used": ["ICICI Bank", "HDFC Bank"], "status": "VALID", "reason": null}, "credit_cost_pct": {"target_value": 0.45, "peer_median": null, "gap": null, "gap_unit": "pp", "valid_peer_count": 0, "peer_names_used": [], "status": "INSUFFICIENT_DATA", "reason": "Only 0 valid peer bank(s) available with reported Credit Cost (%); requires at least 2 peers for a valid median."}}}]}, "signals": {"divergence_series": [{"quarter": "Q2 FY27 (quarter ended 2026-09-30)", "divergence": null, "loan_growth_gap": -0.2, "credit_cost_gap": null, "status": "INSUFFICIENT_DATA", "reason": "Credit Cost Gap: Only 0 valid peer bank(s) available with reported Credit Cost (%); requires at least 2 peers for a valid median."}], "asset_quality_signals": [{"quarter": "Q2 FY27 (quarter ended 2026-09-30)", "triggered": false, "explanation": "Loan growth gap (-0.2 pp) is not above peer median.", "current_target_gnpa": 1.16, "prev_target_gnpa": null, "loan_growth_gap": -0.2}], "change_point": {"has_change_point": false, "change_point_quarter": null, "change_point_index": null, "status": "INSUFFICIENT_DATA", "explanation": "Insufficient historical periods (0 valid divergence observation(s) available; minimum 3 sequential observations required for CUSUM change-point detection). Change point was not forced."}, "counterargument": "Cross-Sectional Observation Only: The current dataset contains a single reporting period (Q2 FY27 (quarter ended 2026-09-30)). Direction of historical change across time cannot be evaluated for peers or the target bank without multi-quarter data. Observed peer gaps represent a point-in-time cross-sectional snapshot, not a confirmed trend.", "falsification_condition": "Hypothesis Falsification Rule (Measurable Popperian Criteria): The relative loan-growth risk hypothesis for Axis Bank would be falsified or rejected if: (1) Axis Bank's loan-growth gap returns to <= 0.00 pp (at or below peer median) for two consecutive comparable quarters, OR (2) its reported credit cost gap rises to eliminate the growth-risk spread (credit cost gap >= loan growth gap), OR (3) verified peer data demonstrates that peer institutions expanded in the same asset classes with comparable GNPA trajectories, OR (4) the outperformance is fully accounted for by low-risk overseas FCNR(B) lending rather than uncollateralized domestic credit.", "strongest_signal": {"title": "Conservative / Slower Loan Growth (-0.20 pp vs Peer Median)", "summary": "In Q2 FY27 (quarter ended 2026-09-30), Axis Bank reported year-on-year loan growth of 23.0%, which trails the peer median of 23.2% by 0.20 percentage points across 2 valid peer institutions.", "is_valid": true, "metric": "loan_growth_yoy_pct", "gap": -0.2}, "evidence_strength": {"score": 1, "max_score": 3, "label": "LOW", "color": "#ef4444", "reasons": ["Referenced across 4 distinct source URLs.", "Dataset spans 1 quarter(s) with 5 missing KPI value(s) across 4 rows.", "One or more citations point to general landing pages or note that direct page numbers are still to verify."], "disclaimer": "Evidence strength is a rule-based data completeness heuristic based on source diversity, time-series depth, and missing cell penalties. It is not a statistical probability or formal confidence interval."}, "non_causation_disclaimer": "IMPORTANT: Observed statistical anomalies and peer-relative gaps are screening indicators only. They do NOT establish causation, prove aggressive underwriting, or demonstrate financial distress."}}, "HDFC Bank": {"comparison": {"target_bank": "HDFC Bank", "quarters": ["Q2 FY27 (quarter ended 2026-09-30)"], "quarterly_comparisons": [{"quarter": "Q2 FY27 (quarter ended 2026-09-30)", "target_bank": "HDFC Bank", "target_source_url": "https://www.hdfc.bank.in/about-us/investor-relations/financial-results", "target_source_page": "Official quarterly financial results page; loan growth and GNPA corroborated by current reporting, direct presentation/page number still to verify", "total_peers_in_quarter": 3, "kpis": {"loan_growth_yoy_pct": {"target_value": 16.4, "peer_median": 26.5, "gap": -10.1, "gap_unit": "pp", "valid_peer_count": 2, "peer_names_used": ["ICICI Bank", "Axis Bank"], "status": "VALID", "reason": null}, "gnpa_pct": {"target_value": 1.11, "peer_median": 1.18, "gap": -0.07, "gap_unit": "pp", "valid_peer_count": 2, "peer_names_used": ["ICICI Bank", "Axis Bank"], "status": "VALID", "reason": null}, "credit_cost_pct": {"target_value": null, "peer_median": null, "gap": null, "gap_unit": "pp", "valid_peer_count": 1, "peer_names_used": ["Axis Bank"], "status": "INSUFFICIENT_DATA", "reason": "Target value for Credit Cost (%) is missing."}}}]}, "signals": {"divergence_series": [{"quarter": "Q2 FY27 (quarter ended 2026-09-30)", "divergence": null, "loan_growth_gap": -10.1, "credit_cost_gap": null, "status": "INSUFFICIENT_DATA", "reason": "Credit Cost Gap: Target value for Credit Cost (%) is missing."}], "asset_quality_signals": [{"quarter": "Q2 FY27 (quarter ended 2026-09-30)", "triggered": false, "explanation": "Loan growth gap (-10.1 pp) is not above peer median.", "current_target_gnpa": 1.11, "prev_target_gnpa": null, "loan_growth_gap": -10.1}], "change_point": {"has_change_point": false, "change_point_quarter": null, "change_point_index": null, "status": "INSUFFICIENT_DATA", "explanation": "Insufficient historical periods (0 valid divergence observation(s) available; minimum 3 sequential observations required for CUSUM change-point detection). Change point was not forced."}, "counterargument": "Cross-Sectional Observation Only: The current dataset contains a single reporting period (Q2 FY27 (quarter ended 2026-09-30)). Direction of historical change across time cannot be evaluated for peers or the target bank without multi-quarter data. Observed peer gaps represent a point-in-time cross-sectional snapshot, not a confirmed trend.", "falsification_condition": "Hypothesis Falsification Rule (Measurable Popperian Criteria): The relative loan-growth risk hypothesis for HDFC Bank would be falsified or rejected if: (1) HDFC Bank's loan-growth gap returns to <= 0.00 pp (at or below peer median) for two consecutive comparable quarters, OR (2) its reported credit cost gap rises to eliminate the growth-risk spread (credit cost gap >= loan growth gap), OR (3) verified peer data demonstrates that peer institutions expanded in the same asset classes with comparable GNPA trajectories, OR (4) the outperformance is fully accounted for by low-risk overseas FCNR(B) lending rather than uncollateralized domestic credit.", "strongest_signal": {"title": "Conservative / Slower Loan Growth (-10.10 pp vs Peer Median)", "summary": "In Q2 FY27 (quarter ended 2026-09-30), HDFC Bank reported year-on-year loan growth of 16.4%, which trails the peer median of 26.5% by 10.10 percentage points across 2 valid peer institutions.", "is_valid": true, "metric": "loan_growth_yoy_pct", "gap": -10.1}, "evidence_strength": {"score": 1, "max_score": 3, "label": "LOW", "color": "#ef4444", "reasons": ["Referenced across 4 distinct source URLs.", "Dataset spans 1 quarter(s) with 5 missing KPI value(s) across 4 rows.", "One or more citations point to general landing pages or note that direct page numbers are still to verify."], "disclaimer": "Evidence strength is a rule-based data completeness heuristic based on source diversity, time-series depth, and missing cell penalties. It is not a statistical probability or formal confidence interval."}, "non_causation_disclaimer": "IMPORTANT: Observed statistical anomalies and peer-relative gaps are screening indicators only. They do NOT establish causation, prove aggressive underwriting, or demonstrate financial distress."}}, "ICICI Bank": {"comparison": {"target_bank": "ICICI Bank", "quarters": ["Q2 FY27 (quarter ended 2026-09-30)"], "quarterly_comparisons": [{"quarter": "Q2 FY27 (quarter ended 2026-09-30)", "target_bank": "ICICI Bank", "target_source_url": "https://www.icici.bank.in/about-us/investor/2027", "target_source_page": "Investor Presentation on Performance Review-Q2-2027 (official listing; direct PDF/page number still to verify)", "total_peers_in_quarter": 3, "kpis": {"loan_growth_yoy_pct": {"target_value": 30.0, "peer_median": 19.7, "gap": 10.3, "gap_unit": "pp", "valid_peer_count": 2, "peer_names_used": ["HDFC Bank", "Axis Bank"], "status": "VALID", "reason": null}, "gnpa_pct": {"target_value": 1.2, "peer_median": 1.135, "gap": 0.065, "gap_unit": "pp", "valid_peer_count": 2, "peer_names_used": ["HDFC Bank", "Axis Bank"], "status": "VALID", "reason": null}, "credit_cost_pct": {"target_value": null, "peer_median": null, "gap": null, "gap_unit": "pp", "valid_peer_count": 1, "peer_names_used": ["Axis Bank"], "status": "INSUFFICIENT_DATA", "reason": "Target value for Credit Cost (%) is missing."}}}]}, "signals": {"divergence_series": [{"quarter": "Q2 FY27 (quarter ended 2026-09-30)", "divergence": null, "loan_growth_gap": 10.3, "credit_cost_gap": null, "status": "INSUFFICIENT_DATA", "reason": "Credit Cost Gap: Target value for Credit Cost (%) is missing."}], "asset_quality_signals": [{"quarter": "Q2 FY27 (quarter ended 2026-09-30)", "triggered": false, "explanation": "Initial/solitary reporting period (Q2 FY27 (quarter ended 2026-09-30)). Target loan growth gap is elevated (+10.30 pp), and GNPA gap is +0.07 pp vs peers, but prior-quarter comparison is not available to confirm a rising trend.", "current_target_gnpa": 1.2, "prev_target_gnpa": null, "loan_growth_gap": 10.3}], "change_point": {"has_change_point": false, "change_point_quarter": null, "change_point_index": null, "status": "INSUFFICIENT_DATA", "explanation": "Insufficient historical periods (0 valid divergence observation(s) available; minimum 3 sequential observations required for CUSUM change-point detection). Change point was not forced."}, "counterargument": "Cross-Sectional Observation Only: The current dataset contains a single reporting period (Q2 FY27 (quarter ended 2026-09-30)). Direction of historical change across time cannot be evaluated for peers or the target bank without multi-quarter data. Observed peer gaps represent a point-in-time cross-sectional snapshot, not a confirmed trend.", "falsification_condition": "Hypothesis Falsification Rule (Measurable Popperian Criteria): The relative loan-growth risk hypothesis for ICICI Bank would be falsified or rejected if: (1) ICICI Bank's loan-growth gap returns to <= 0.00 pp (at or below peer median) for two consecutive comparable quarters, OR (2) its reported credit cost gap rises to eliminate the growth-risk spread (credit cost gap >= loan growth gap), OR (3) verified peer data demonstrates that peer institutions expanded in the same asset classes with comparable GNPA trajectories, OR (4) the outperformance is fully accounted for by low-risk overseas FCNR(B) lending rather than uncollateralized domestic credit.", "strongest_signal": {"title": "Elevated Loan Growth (+10.30 pp vs Peer Median)", "summary": "In Q2 FY27 (quarter ended 2026-09-30), ICICI Bank reported year-on-year loan growth of 30.0%, outpacing the peer median of 19.7% by +10.30 percentage points across 2 valid peer institutions. Gross NPA gap is +0.07 pp vs peer median (1.20% vs 1.14%). Credit Cost gap cannot be evaluated because target credit cost is missing from the source dataset.", "is_valid": true, "metric": "loan_growth_yoy_pct", "gap": 10.3}, "evidence_strength": {"score": 1, "max_score": 3, "label": "LOW", "color": "#ef4444", "reasons": ["Referenced across 4 distinct source URLs.", "Dataset spans 1 quarter(s) with 5 missing KPI value(s) across 4 rows.", "One or more citations point to general landing pages or note that direct page numbers are still to verify."], "disclaimer": "Evidence strength is a rule-based data completeness heuristic based on source diversity, time-series depth, and missing cell penalties. It is not a statistical probability or formal confidence interval."}, "non_causation_disclaimer": "IMPORTANT: Observed statistical anomalies and peer-relative gaps are screening indicators only. They do NOT establish causation, prove aggressive underwriting, or demonstrate financial distress."}}, "Kotak Mahindra Bank": {"comparison": {"target_bank": "Kotak Mahindra Bank", "quarters": ["Q2 FY27 (quarter ended 2026-09-30)"], "quarterly_comparisons": [{"quarter": "Q2 FY27 (quarter ended 2026-09-30)", "target_bank": "Kotak Mahindra Bank", "target_source_url": "https://www.kotak.bank.in/en/investor-relations/financial-results/quarterly-results.html", "target_source_page": "Official quarterly results page; Q2 FY27 metrics not yet verified", "total_peers_in_quarter": 3, "kpis": {"loan_growth_yoy_pct": {"target_value": null, "peer_median": 23.0, "gap": null, "gap_unit": "pp", "valid_peer_count": 3, "peer_names_used": ["ICICI Bank", "HDFC Bank", "Axis Bank"], "status": "INSUFFICIENT_DATA", "reason": "Target value for Loan Growth (YoY %) is missing."}, "gnpa_pct": {"target_value": null, "peer_median": 1.16, "gap": null, "gap_unit": "pp", "valid_peer_count": 3, "peer_names_used": ["ICICI Bank", "HDFC Bank", "Axis Bank"], "status": "INSUFFICIENT_DATA", "reason": "Target value for Gross NPA (%) is missing."}, "credit_cost_pct": {"target_value": null, "peer_median": null, "gap": null, "gap_unit": "pp", "valid_peer_count": 1, "peer_names_used": ["Axis Bank"], "status": "INSUFFICIENT_DATA", "reason": "Target value for Credit Cost (%) is missing."}}}]}, "signals": {"divergence_series": [{"quarter": "Q2 FY27 (quarter ended 2026-09-30)", "divergence": null, "loan_growth_gap": null, "credit_cost_gap": null, "status": "INSUFFICIENT_DATA", "reason": "Loan Growth Gap: Target value for Loan Growth (YoY %) is missing.; Credit Cost Gap: Target value for Credit Cost (%) is missing."}], "asset_quality_signals": [{"quarter": "Q2 FY27 (quarter ended 2026-09-30)", "triggered": false, "explanation": "Loan growth gap is unavailable or has insufficient peer data.", "current_target_gnpa": null, "prev_target_gnpa": null, "loan_growth_gap": null}], "change_point": {"has_change_point": false, "change_point_quarter": null, "change_point_index": null, "status": "INSUFFICIENT_DATA", "explanation": "Insufficient historical periods (0 valid divergence observation(s) available; minimum 3 sequential observations required for CUSUM change-point detection). Change point was not forced."}, "counterargument": "Cross-Sectional Observation Only: The current dataset contains a single reporting period (Q2 FY27 (quarter ended 2026-09-30)). Direction of historical change across time cannot be evaluated for peers or the target bank without multi-quarter data. Observed peer gaps represent a point-in-time cross-sectional snapshot, not a confirmed trend.", "falsification_condition": "Hypothesis Falsification Rule (Measurable Popperian Criteria): The relative loan-growth risk hypothesis for Kotak Mahindra Bank would be falsified or rejected if: (1) Kotak Mahindra Bank's loan-growth gap returns to <= 0.00 pp (at or below peer median) for two consecutive comparable quarters, OR (2) its reported credit cost gap rises to eliminate the growth-risk spread (credit cost gap >= loan growth gap), OR (3) verified peer data demonstrates that peer institutions expanded in the same asset classes with comparable GNPA trajectories, OR (4) the outperformance is fully accounted for by low-risk overseas FCNR(B) lending rather than uncollateralized domestic credit.", "strongest_signal": {"title": "Incomplete Reporting for Kotak Mahindra Bank", "summary": "All evaluated KPIs for Kotak Mahindra Bank are missing or unreleased for Q2 FY27 (quarter ended 2026-09-30). Peer gap analysis cannot be calculated.", "is_valid": false, "metric": null, "gap": null}, "evidence_strength": {"score": 1, "max_score": 3, "label": "LOW", "color": "#ef4444", "reasons": ["Referenced across 4 distinct source URLs.", "Dataset spans 1 quarter(s) with 5 missing KPI value(s) across 4 rows.", "One or more citations point to general landing pages or note that direct page numbers are still to verify."], "disclaimer": "Evidence strength is a rule-based data completeness heuristic based on source diversity, time-series depth, and missing cell penalties. It is not a statistical probability or formal confidence interval."}, "non_causation_disclaimer": "IMPORTANT: Observed statistical anomalies and peer-relative gaps are screening indicators only. They do NOT establish causation, prove aggressive underwriting, or demonstrate financial distress."}}};
+    const QUARTERS = ["Q2 FY27 (quarter ended 2026-09-30)"];
+
+    let loanChart = null;
+    let gnpaChart = null;
+    let ccChart = null;
+    let divChart = null;
+
+    const chartScales = {
+      y: {
+        grid: { color: '#1f2937' },
+        ticks: { color: '#9ca3af' }
+      },
+      x: {
+        grid: { color: '#1f2937' },
+        ticks: { color: '#9ca3af' }
+      }
+    };
+
+    function formatNum(val, unit = '%') {
+      if (val === null || val === undefined || isNaN(val)) return '<span class="missing-text">data missing</span>';
+      return Number(val).toFixed(2) + unit;
+    }
+
+    function formatGap(val, unit = ' pp') {
+      if (val === null || val === undefined || isNaN(val)) return '<span class="missing-text">Insufficient data</span>';
+      const num = Number(val);
+      return (num >= 0 ? '+' : '') + num.toFixed(2) + unit;
+    }
+
+    function switchTargetBank(selectedBank) {
+      const bankData = ALL_BANKS_DATA[selectedBank];
+      if (!bankData) return;
+
+      const comp = bankData.comparison;
+      const sigs = bankData.signals;
+
+      // 1. Update Title and Headers
+      document.getElementById('headerTargetBank').textContent = selectedBank;
+      document.getElementById('chart1TargetLabel').textContent = selectedBank;
+      document.getElementById('chart2TargetLabel').textContent = selectedBank;
+
+      // 2. Update Candidate Signal Banner
+      const strongest = sigs.strongest_signal;
+      const signalCard = document.getElementById('signalCard');
+      document.getElementById('signalTitle').textContent = strongest.title;
+      document.getElementById('signalSummary').textContent = strongest.summary;
+
+      signalCard.className = 'signal-alert ' + (strongest.is_valid ? 'signal-alert-active' : 'signal-alert-insufficient');
+
+      // 3. Update Summary Table
+      const tbody = document.getElementById('summaryTableBody');
+      tbody.innerHTML = '';
+
+      comp.quarterly_comparisons.forEach(qItem => {
+        const k = qItem.kpis;
+        const lg = k.loan_growth_yoy_pct;
+        const gnpa = k.gnpa_pct;
+        const cc = k.credit_cost_pct;
+
+        const divEntry = sigs.divergence_series.find(d => d.quarter === qItem.quarter);
+        const divStr = divEntry && divEntry.status === 'VALID' ? formatGap(divEntry.divergence, ' pp') : '<span class="missing-text">Insufficient data</span>';
+
+        let tag = '<span class="badge badge-neutral">Baseline</span>';
+        if (divEntry && divEntry.status === 'VALID' && divEntry.divergence > 3.0) {
+          tag = '<span class="badge badge-warning">Elevated Divergence</span>';
+        } else if (lg.gap && lg.gap > 0) {
+          tag = '<span class="badge badge-warning">Growth Outperformer</span>';
+        }
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td><strong>${qItem.quarter}</strong></td>
+          <td class="text-right">${formatNum(lg.target_value)}</td>
+          <td class="text-right">${formatNum(lg.peer_median)} (${lg.valid_peer_count} peers)</td>
+          <td class="text-right">${formatGap(lg.gap, ' pp')}</td>
+          <td class="text-right">${formatGap(gnpa.gap, ' pp')}</td>
+          <td class="text-right">${formatGap(cc.gap, ' pp')}</td>
+          <td class="text-right"><strong>${divStr}</strong></td>
+          <td>${tag}</td>
+        `;
+        tbody.appendChild(row);
+      });
+
+      // 4. Update Change Point Status
+      document.getElementById('cpStatus').textContent = sigs.change_point.status;
+      document.getElementById('cpExplanation').textContent = sigs.change_point.explanation;
+
+      // 5. Update Counterargument & Falsification
+      document.getElementById('counterargumentText').textContent = sigs.counterargument;
+      document.getElementById('falsificationText').textContent = sigs.falsification_condition;
+
+      // 6. Update Evidence Strength
+      const ev = sigs.evidence_strength;
+      const evBadge = document.getElementById('evidenceStrengthBadge');
+      evBadge.textContent = `${ev.label} (${ev.score}/${ev.max_score})`;
+      evBadge.style.background = ev.color + '22';
+      evBadge.style.color = ev.color;
+      evBadge.style.borderColor = ev.color;
+
+      const evReasons = document.getElementById('evidenceStrengthReasons');
+      evReasons.innerHTML = ev.reasons.map(r => `<li>${r}</li>`).join('');
+      document.getElementById('evidenceDisclaimer').textContent = ev.disclaimer;
+
+      // 7. Update Evidence Ledger Badges
+      const tableRows = document.querySelectorAll('#evidenceTable tbody tr');
+      tableRows.forEach(tr => {
+        const b = tr.getAttribute('data-bank');
+        const badgeSpan = tr.querySelector('.badge');
+        if (badgeSpan) {
+          if (b === selectedBank) {
+            badgeSpan.className = 'badge badge-target';
+            badgeSpan.textContent = 'TARGET';
+          } else {
+            badgeSpan.className = 'badge badge-peer';
+            badgeSpan.textContent = 'PEER';
+          }
+        }
+      });
+
+      // 8. Re-render Charts
+      renderCharts(comp, sigs, selectedBank);
+    }
+
+    function renderCharts(comp, sigs, targetName) {
+      if (loanChart) loanChart.destroy();
+      if (gnpaChart) gnpaChart.destroy();
+      if (ccChart) ccChart.destroy();
+      if (divChart) divChart.destroy();
+
+      const labels = comp.quarters;
+
+      // Loan Growth Data
+      const lgTarget = comp.quarterly_comparisons.map(q => q.kpis.loan_growth_yoy_pct.target_value);
+      const lgPeer = comp.quarterly_comparisons.map(q => q.kpis.loan_growth_yoy_pct.peer_median);
+
+      const ctxLg = document.getElementById('loanGrowthChart').getContext('2d');
+      loanChart = new Chart(ctxLg, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            { label: targetName + ' (%)', data: lgTarget, backgroundColor: '#3b82f6', borderRadius: 4 },
+            { label: 'Peer Median (%)', data: lgPeer, backgroundColor: '#6b7280', borderRadius: 4 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: chartScales }
+      });
+
+      // Gross NPA Data
+      const gnpaTarget = comp.quarterly_comparisons.map(q => q.kpis.gnpa_pct.target_value);
+      const gnpaPeer = comp.quarterly_comparisons.map(q => q.kpis.gnpa_pct.peer_median);
+
+      const ctxGnpa = document.getElementById('gnpaChart').getContext('2d');
+      gnpaChart = new Chart(ctxGnpa, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            { label: targetName + ' (%)', data: gnpaTarget, backgroundColor: '#f59e0b', borderRadius: 4 },
+            { label: 'Peer Median (%)', data: gnpaPeer, backgroundColor: '#4b5563', borderRadius: 4 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: chartScales }
+      });
+
+      // Credit Cost Data
+      const ccTarget = comp.quarterly_comparisons.map(q => q.kpis.credit_cost_pct.target_value);
+      const ccPeer = comp.quarterly_comparisons.map(q => q.kpis.credit_cost_pct.peer_median);
+      const hasCcTarget = ccTarget.some(v => v !== null && !isNaN(v));
+
+      const ccContainer = document.getElementById('creditCostContainer');
+      if (hasCcTarget) {
+        ccContainer.innerHTML = '<canvas id="creditCostChart"></canvas>';
+        const ctxCc = document.getElementById('creditCostChart').getContext('2d');
+        ccChart = new Chart(ctxCc, {
+          type: 'bar',
+          data: {
+            labels: labels,
+            datasets: [
+              { label: targetName + ' (%)', data: ccTarget, backgroundColor: '#10b981', borderRadius: 4 },
+              { label: 'Peer Median (%)', data: ccPeer, backgroundColor: '#4b5563', borderRadius: 4 }
+            ]
+          },
+          options: { responsive: true, maintainAspectRatio: false, scales: chartScales }
+        });
+      } else {
+        ccContainer.innerHTML = '<div class="chart-box-empty">Target Credit Cost is unreleased / missing in source data.<br>Chart omitted to avoid data fabrication.</div>';
+      }
+
+      // Divergence Data
+      const divVals = sigs.divergence_series.map(d => d.divergence);
+      const hasDiv = divVals.some(v => v !== null && !isNaN(v));
+
+      const divContainer = document.getElementById('divergenceContainer');
+      if (hasDiv) {
+        divContainer.innerHTML = '<canvas id="divergenceChart"></canvas>';
+        const ctxDiv = document.getElementById('divergenceChart').getContext('2d');
+        divChart = new Chart(ctxDiv, {
+          type: 'line',
+          data: {
+            labels: labels,
+            datasets: [
+              { label: 'Divergence (pp)', data: divVals, borderColor: '#ec4899', backgroundColor: 'rgba(236, 72, 153, 0.2)', borderWidth: 3, tension: 0.1, fill: true }
+            ]
+          },
+          options: { responsive: true, maintainAspectRatio: false, scales: chartScales }
+        });
+      } else {
+        divContainer.innerHTML = '<div class="chart-box-empty">Insufficient paired observations:<br>Both Loan Growth Gap and Credit Cost Gap are required to calculate divergence.</div>';
+      }
+    }
+
+    // Initialize with default target
+    window.addEventListener('DOMContentLoaded', () => {
+      const initialBank = document.getElementById('targetBankSelector').value;
+      switchTargetBank(initialBank);
+    });
+  </script>
+</body>
+</html>
